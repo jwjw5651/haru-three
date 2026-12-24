@@ -2,17 +2,18 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#fbfaf6;color:#242526;font:16px system-ui,'Malgun Gothic',sans-serif;letter-spacing:-.035em}button{cursor:pointer;font:inherit;font-weight:650;letter-spacing:inherit;color:inherit;border:0;background:none;padding:9px 13px;border-radius:11px}button:not(.cell):hover{filter:brightness(.96);background-color:#00000009}button:disabled{opacity:.4;cursor:default}header{border-bottom:1.5px solid #282922;background:white}nav,main{width:min(1080px,93%);margin:auto}nav,.line,.bar,.tools,.brand,.tabs,.legend{display:flex;align-items:center;gap:10px}nav,.bar,.line{justify-content:space-between}nav{height:74px}.brand{font-size:22px;font-weight:900;letter-spacing:-1.5px}.logo{display:flex;gap:2px;transform:rotate(-8deg)}i{display:inline-block;width:14px;height:14px;border:1.5px solid;border-radius:5px}.logo i{width:12px;height:24px;border:2px solid}.logo i:nth-child(2){transform:translateY(-4px)}.a0{background:#ffcf55}.a1{background:#85bcff}.a2{background:#b29bfc}.rest{background:#8bdb97}.outline,.tabs{border:1.5px solid #292a28;background:white}.tabs{padding:4px;gap:2px;border-radius:14px}.tabs button{padding:7px 20px;border-radius:9px}.dark,.tabs .on,.dark:hover{background:#252625;color:white}svg{vertical-align:middle;flex-shrink:0}h1,h2,p{margin:0}h1{font-size:36px;letter-spacing:-2px;margin-bottom:9px}p{color:#575955;line-height:1.6}.board,dialog{background:white;border:2px solid #262725;border-radius:24px;box-shadow:3px 4px 0 #262725;padding:26px 30px}.bar{margin-bottom:22px}h2{font-size:23px;letter-spacing:-1px}.tools{gap:6px}.icon{padding:7px}.grid{display:grid;grid-template-columns:75px repeat(7,minmax(0,1fr));gap:10px;align-items:center}.date{text-align:center;font-weight:700;padding:5px 0;font-size:15px}.sun{color:#da5048}.today{background:#252525;color:white;border-radius:20px}.label{display:flex;align-items:center;gap:7px;font-weight:bold}.cell{height:82px;border:2px solid #272725;border-radius:15px;display:flex;align-items:center;justify-content:center;padding:0;position:relative;transition:transform .14s}.cell:hover{transform:translateY(-2px);filter:brightness(1.04)}.cell.rest{cursor:grab}.cell:after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 -4px #0000000d}.cell svg{max-width:92%;height:auto}.cell.pick{outline:3px dashed #272725;outline-offset:2px}.foot{margin-top:23px;padding-top:18px;border-top:1px solid #e2e2dc;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px}.legend{gap:6px}.legend b{margin-right:10px}.green,.green:hover{background:#8bdb97;border:1.6px solid;box-shadow:1px 2px #232421;padding:10px 18px}.summary{padding:25px 4px;display:flex;align-items:center;gap:22px;flex-wrap:wrap;font-size:15px}.summary strong{font-size:18px}.summary span{display:flex;gap:6px;align-items:center}.summary button{margin-left:auto}.month{grid-template-columns:repeat(7,1fr);gap:7px}.day{text-align:center;padding:5px 0;font-size:14px}.mini{display:flex;gap:2px;margin:5px 0}.mini button{height:36px;border-radius:7px;flex:1;min-width:0;border-width:1.5px}.month .date{padding:2px}.notice{font-weight:bold;color:#236440}dialog{width:min(400px,93%);color:inherit;padding:22px}dialog::backdrop{background:#16192160}dialog p{margin:12px 0}dialog>button{display:block;width:100%;margin-top:10px}.x{font-size:24px;padding:1px 9px}#msg{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);border-radius:15px;background:#252525;color:white;padding:12px 20px;width:max-content;max-width:94%;z-index:5}#msg:empty{display:none}
 @media(max-width:760px){nav{height:63px}.brand{font-size:18px;gap:6px}.logo i{width:9px;height:19px}.tabs button{padding:5px 11px}h1{font-size:clamp(21px,5.5vw,30px);letter-spacing:-1px}p{font-size:14px;word-break:keep-all}.board{padding:16px 9px;border-radius:17px}.bar{gap:4px;flex-wrap:wrap;margin-bottom:15px}h2{font-size:17px}.tools{gap:1px}button{font-size:14px;padding:7px}.icon{padding:4px}.grid{grid-template-columns:32px repeat(7,minmax(0,1fr));gap:4px}.label{flex-direction:column;gap:3px;font-size:13px}.date{font-size:13px}.date span{display:block}.cell{height:63px;border-radius:9px;border-width:1.5px}.foot{flex-wrap:wrap;margin-top:16px;padding-top:12px}.legend{font-size:13px;gap:3px}.legend b{margin-right:4px}.green{padding:8px 10px}.summary{gap:12px;font-size:14px}.summary strong{font-size:16px}.month{grid-template-columns:repeat(7,minmax(0,1fr))}.mini{flex-direction:column}.mini button{flex:auto;height:28px}.mini svg{height:25px}.hint{width:100%}}
-main{padding-top:clamp(16px,3vw,32px)}</style>
-<header><nav><div class="brand"><div class="logo"><i class="a0"></i><i class="a1"></i><i class="a2"></i></div>하루 세 덩이</div><div class="tabs"><button onclick="view(false)">주간</button><button onclick="view(true)">월간</button></div></nav></header>
+main{padding-top:clamp(16px,3vw,32px)}.tabs{margin-left:auto}#account{font-size:14px}form input{width:100%;padding:12px;border:1px solid #777;border-radius:10px;margin-bottom:12px;font-size:16px}form button{width:100%;margin:5px 0}#err{color:#9a311a}dialog{overflow-wrap:anywhere}@media(max-width:510px){nav{gap:4px}.tabs button,#account{padding:6px;font-size:13px}.brand{font-size:16px}.tabs{padding:2px}}
+</style>
+<header><nav><div class="brand"><div class="logo"><i class="a0"></i><i class="a1"></i><i class="a2"></i></div>하루 세 덩이</div><div class="tabs"><button onclick="view(false)">주간</button><button onclick="view(true)">월간</button></div><button class="outline" id="account" onclick="accountMenu()">로그인</button></nav></header>
 <main><section class="board"><div class="bar"><div class="tools"><button class="icon" aria-label="이전" onclick="step(-1)">〈</button><h2 id="period"></h2><button class="icon" aria-label="다음" onclick="step(1)">〉</button><button class="outline" onclick="anchor=now();render()">오늘</button></div><button class="green" id="quick" onclick="immediate()">지금 쉬기</button></div>
 <div class="grid" id="grid"></div><div class="foot"><div class="legend"><i class="a0"></i><b>오전</b><i class="a1"></i><b>오후</b><i class="a2"></i><b>저녁</b><i class="rest"></i><b>휴식</b></div><div class="hint" id="hint"></div></div></section>
 <div class="summary" id="summary"></div></main><dialog id="dlg"></dialog><div role="status" id="msg"></div>
-<script>const $=s=>document.getElementById(s),days='월화수목금토일',names=['오전','오후','저녁'],ratings=['미기록','집중함','보통','아쉬움','휴식'],now=()=>new Date(),add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n,12),wd=d=>(d.getDay()+6)%7,day=d=>Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000,slot=d=>day(d)*3+(d.getHours()<12?0:d.getHours()<18?1:2),date=k=>new Date(Math.floor(k/3)*86400000+43200000),label=k=>(date(k).getUTCMonth()+1)+'월 '+date(k).getUTCDate()+'일 '+names[k%3],key='haru-blocks-v1'
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>const $=s=>document.getElementById(s),days='월화수목금토일',names=['오전','오후','저녁'],ratings=['미기록','집중함','보통','아쉬움','휴식'],now=()=>new Date(),add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n,12),wd=d=>(d.getDay()+6)%7,day=d=>Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000,slot=d=>day(d)*3+(d.getHours()<12?0:d.getHours()<18?1:2),date=k=>new Date(Math.floor(k/3)*86400000+43200000),label=k=>(date(k).getUTCMonth()+1)+'월 '+date(k).getUTCDate()+'일 '+names[k%3],key='haru-blocks-v1'
 let data={},anchor=now(),month=false,move=null,drag=null,historyList=[],timer
 function tell(s){$('msg').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('msg').textContent='',3500)}
 try{data=JSON.parse(localStorage.getItem(key)||'{}')}catch{tell('브라우저 저장소를 사용할 수 없어요.')}
 function val(k){return data[k]??([16,17,19,20].includes((k+9)%21)?4:0)}
-function save(){try{localStorage.setItem(key,JSON.stringify(data))}catch{tell('저장 공간을 확인해 주세요. 변경 사항은 이 화면에만 남아요.')}render()}
+function save(){if(uid){upload();return}try{localStorage.setItem(key,JSON.stringify(data))}catch{tell('저장 공간을 확인해 주세요. 변경 사항은 이 화면에만 남아요.')}render()}
 function change(obj){historyList.push({...data});Object.assign(data,obj);move=null;$('dlg').close();save()}
 function undo(){if(historyList.length){data=historyList.pop();move=null;save();tell('마지막 변경을 되돌렸어요.')}}
 const svg=(p,w=24)=>'<svg width="'+w+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>'
@@ -66,6 +67,65 @@ grid.ondrop=e=>{e.preventDefault();if(target(e)&&drag!==null)swap(drag,+target(e
 grid.ondragend=()=>drag=null
 window.onkeydown=e=>{if(e.key==='Escape'&&move!==null){move=null;render()}}
 let last=slot(now());setInterval(()=>{if(last!==slot(now())){last=slot(now());render()}},30000)
+let db,uid=null,revision=0,busy=false
+function lock(v){busy=v;document.querySelector('main').inert=v;$('account').disabled=v;$('account').textContent=v?'동기화 중':uid?'내 계정':'로그인'}
+function resetView(obj){data=obj;historyList=[];move=null;drag=null;render()}
+async function sync(){
+if(busy)return
+lock(true)
+try{
+const {data:{session},error}=await db.auth.getSession()
+if(error)throw error
+if(!session){if(uid)location.reload();return}
+let who=session.user.id
+const r=await db.from('haru_days').select('blocks,revision').eq('user_id',who).maybeSingle()
+if(r.error)throw r.error
+if(who!==uid||revision!==(r.data?.revision||0)){
+uid=who;revision=r.data?.revision||0;resetView(r.data?.blocks||{});$('dlg').close()
+}
+}catch{tell('동기화 실패 · 연결을 확인하고 다시 로그인해 주세요.')}
+finally{lock(false)}
+}
+async function upload(){
+lock(true);render()
+let conflict=false
+try{
+let row={blocks:data,revision:revision+1}
+let table=db.from('haru_days')
+let r=await (revision?table.update(row).eq('user_id',uid).eq('revision',revision):table.insert({...row,user_id:uid})).select('revision').single()
+if(r.error)throw r.error
+revision=r.data.revision
+}catch{conflict=true;tell('저장 실패 · 최신 기록을 다시 불러옵니다.')}
+finally{lock(false)}
+if(conflict){revision=-1;await sync();if(revision===-1){document.querySelector('main').inert=true;tell('저장되지 않았어요. 연결 후 새로고침해 주세요.')}}
+}
+function accountMenu(){
+if(!db)return tell('로그인 서비스에 연결할 수 없어요. 새로고침해 주세요.')
+if(uid){
+modal('공부온 계정','',[['다시 동기화',()=>{$('dlg').close();sync()}],['로그아웃',async()=>{let r=await db.auth.signOut({scope:'local'});if(!r.error)location.reload();else $('dlg').querySelector('p').textContent='로그아웃 실패. 다시 시도해 주세요.'}]])
+db.auth.getSession().then(r=>{let p=$('dlg').querySelector('p');if(p)p.textContent=(r.data.session?.user.email||'')+' · 계정에 자동 저장됩니다.'})
+return}
+modal('공부온 로그인','공부온과 같은 계정으로 로그인하세요. 비로그인 기록은 이 브라우저에 따로 보관돼요.',[])
+$('dlg').insertAdjacentHTML('beforeend','<form id="auth"><input required type="email" placeholder="이메일" aria-label="이메일" autocomplete="username"><input required type="password" placeholder="비밀번호" aria-label="비밀번호" autocomplete="current-password" minlength="6"><button class="dark">로그인</button><button class="outline" value="join">회원가입</button><p role="status" id="err"></p></form>')
+$('auth').onsubmit=async e=>{
+e.preventDefault()
+let form=e.target,join=e.submitter?.value==='join',cred={email:form.elements[0].value.trim(),password:form.elements[1].value}
+form.inert=true;$('err').textContent='잠시만 기다려 주세요.'
+try{
+const r=await (join?db.auth.signUp(cred):db.auth.signInWithPassword(cred))
+if(r.error)throw r.error
+if(!r.data.session){$('err').textContent='확인 메일을 받았다면 인증 후 여기로 돌아와 로그인하세요.';return}
+$('dlg').close();form.reset();await sync()
+}catch(err){$('err').textContent=err.status===429?'잠시 후 다시 시도해 주세요.':join?'가입할 수 없어요. 이메일과 비밀번호를 확인해 주세요.':'이메일, 비밀번호와 이메일 인증 여부를 확인하세요.'}
+finally{form.inert=false}
+}
+}
 render()
-</script></html>
+if(window.supabase){
+db=supabase.createClient('https://jwaoeuxnyhuhotwvjlfm.supabase.co','sb_publishable_rsqvudBdLlT5RkYbRzncQg_YQTE7BJO',{auth:{storageKey:'haru-three-auth',detectSessionInUrl:false}})
+db.auth.onAuthStateChange((e,s)=>{if(uid&&uid!==s?.user.id)location.reload()})
+sync()
+window.addEventListener('focus',()=>{if(uid&&!$('dlg').open)sync()})
+setInterval(()=>{if(uid&&!document.hidden&&!$('dlg').open&&move===null&&drag===null)sync()},60000)
+}</script></html>
 
