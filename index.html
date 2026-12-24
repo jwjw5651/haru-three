@@ -1,0 +1,71 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>하루 세 덩이</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fbfaf6;color:#242526;font:16px system-ui,'Malgun Gothic',sans-serif;letter-spacing:-.035em}button{cursor:pointer;font:inherit;font-weight:650;letter-spacing:inherit;color:inherit;border:0;background:none;padding:9px 13px;border-radius:11px}button:not(.cell):hover{filter:brightness(.96);background-color:#00000009}button:disabled{opacity:.4;cursor:default}header{border-bottom:1.5px solid #282922;background:white}nav,main{width:min(1080px,93%);margin:auto}nav,.line,.bar,.tools,.brand,.tabs,.legend{display:flex;align-items:center;gap:10px}nav,.bar,.line{justify-content:space-between}nav{height:74px}.brand{font-size:22px;font-weight:900;letter-spacing:-1.5px}.logo{display:flex;gap:2px;transform:rotate(-8deg)}i{display:inline-block;width:14px;height:14px;border:1.5px solid;border-radius:5px}.logo i{width:12px;height:24px;border:2px solid}.logo i:nth-child(2){transform:translateY(-4px)}.a0{background:#ffcf55}.a1{background:#85bcff}.a2{background:#b29bfc}.rest{background:#8bdb97}.outline,.tabs{border:1.5px solid #292a28;background:white}.tabs{padding:4px;gap:2px;border-radius:14px}.tabs button{padding:7px 20px;border-radius:9px}.dark,.tabs .on,.dark:hover{background:#252625;color:white}svg{vertical-align:middle;flex-shrink:0}h1,h2,p{margin:0}h1{font-size:36px;letter-spacing:-2px;margin-bottom:9px}p{color:#575955;line-height:1.6}.board,dialog{background:white;border:2px solid #262725;border-radius:24px;box-shadow:3px 4px 0 #262725;padding:26px 30px}.bar{margin-bottom:22px}h2{font-size:23px;letter-spacing:-1px}.tools{gap:6px}.icon{padding:7px}.grid{display:grid;grid-template-columns:75px repeat(7,minmax(0,1fr));gap:10px;align-items:center}.date{text-align:center;font-weight:700;padding:5px 0;font-size:15px}.sun{color:#da5048}.today{background:#252525;color:white;border-radius:20px}.label{display:flex;align-items:center;gap:7px;font-weight:bold}.cell{height:82px;border:2px solid #272725;border-radius:15px;display:flex;align-items:center;justify-content:center;padding:0;position:relative;transition:transform .14s}.cell:hover{transform:translateY(-2px);filter:brightness(1.04)}.cell.rest{cursor:grab}.cell:after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 -4px #0000000d}.cell svg{max-width:92%;height:auto}.cell.pick{outline:3px dashed #272725;outline-offset:2px}.foot{margin-top:23px;padding-top:18px;border-top:1px solid #e2e2dc;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px}.legend{gap:6px}.legend b{margin-right:10px}.green,.green:hover{background:#8bdb97;border:1.6px solid;box-shadow:1px 2px #232421;padding:10px 18px}.summary{padding:25px 4px;display:flex;align-items:center;gap:22px;flex-wrap:wrap;font-size:15px}.summary strong{font-size:18px}.summary span{display:flex;gap:6px;align-items:center}.summary button{margin-left:auto}.month{grid-template-columns:repeat(7,1fr);gap:7px}.day{text-align:center;padding:5px 0;font-size:14px}.mini{display:flex;gap:2px;margin:5px 0}.mini button{height:36px;border-radius:7px;flex:1;min-width:0;border-width:1.5px}.month .date{padding:2px}.notice{font-weight:bold;color:#236440}dialog{width:min(400px,93%);color:inherit;padding:22px}dialog::backdrop{background:#16192160}dialog p{margin:12px 0}dialog>button{display:block;width:100%;margin-top:10px}.x{font-size:24px;padding:1px 9px}#msg{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);border-radius:15px;background:#252525;color:white;padding:12px 20px;width:max-content;max-width:94%;z-index:5}#msg:empty{display:none}
+@media(max-width:760px){nav{height:63px}.brand{font-size:18px;gap:6px}.logo i{width:9px;height:19px}.tabs button{padding:5px 11px}h1{font-size:clamp(21px,5.5vw,30px);letter-spacing:-1px}p{font-size:14px;word-break:keep-all}.board{padding:16px 9px;border-radius:17px}.bar{gap:4px;flex-wrap:wrap;margin-bottom:15px}h2{font-size:17px}.tools{gap:1px}button{font-size:14px;padding:7px}.icon{padding:4px}.grid{grid-template-columns:32px repeat(7,minmax(0,1fr));gap:4px}.label{flex-direction:column;gap:3px;font-size:13px}.date{font-size:13px}.date span{display:block}.cell{height:63px;border-radius:9px;border-width:1.5px}.foot{flex-wrap:wrap;margin-top:16px;padding-top:12px}.legend{font-size:13px;gap:3px}.legend b{margin-right:4px}.green{padding:8px 10px}.summary{gap:12px;font-size:14px}.summary strong{font-size:16px}.month{grid-template-columns:repeat(7,minmax(0,1fr))}.mini{flex-direction:column}.mini button{flex:auto;height:28px}.mini svg{height:25px}.hint{width:100%}}
+main{padding-top:clamp(16px,3vw,32px)}</style>
+<header><nav><div class="brand"><div class="logo"><i class="a0"></i><i class="a1"></i><i class="a2"></i></div>하루 세 덩이</div><div class="tabs"><button onclick="view(false)">주간</button><button onclick="view(true)">월간</button></div></nav></header>
+<main><section class="board"><div class="bar"><div class="tools"><button class="icon" aria-label="이전" onclick="step(-1)">〈</button><h2 id="period"></h2><button class="icon" aria-label="다음" onclick="step(1)">〉</button><button class="outline" onclick="anchor=now();render()">오늘</button></div><button class="green" id="quick" onclick="immediate()">지금 쉬기</button></div>
+<div class="grid" id="grid"></div><div class="foot"><div class="legend"><i class="a0"></i><b>오전</b><i class="a1"></i><b>오후</b><i class="a2"></i><b>저녁</b><i class="rest"></i><b>휴식</b></div><div class="hint" id="hint"></div></div></section>
+<div class="summary" id="summary"></div></main><dialog id="dlg"></dialog><div role="status" id="msg"></div>
+<script>const $=s=>document.getElementById(s),days='월화수목금토일',names=['오전','오후','저녁'],ratings=['미기록','집중함','보통','아쉬움','휴식'],now=()=>new Date(),add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n,12),wd=d=>(d.getDay()+6)%7,day=d=>Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000,slot=d=>day(d)*3+(d.getHours()<12?0:d.getHours()<18?1:2),date=k=>new Date(Math.floor(k/3)*86400000+43200000),label=k=>(date(k).getUTCMonth()+1)+'월 '+date(k).getUTCDate()+'일 '+names[k%3],key='haru-blocks-v1'
+let data={},anchor=now(),month=false,move=null,drag=null,historyList=[],timer
+function tell(s){$('msg').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('msg').textContent='',3500)}
+try{data=JSON.parse(localStorage.getItem(key)||'{}')}catch{tell('브라우저 저장소를 사용할 수 없어요.')}
+function val(k){return data[k]??([16,17,19,20].includes((k+9)%21)?4:0)}
+function save(){try{localStorage.setItem(key,JSON.stringify(data))}catch{tell('저장 공간을 확인해 주세요. 변경 사항은 이 화면에만 남아요.')}render()}
+function change(obj){historyList.push({...data});Object.assign(data,obj);move=null;$('dlg').close();save()}
+function undo(){if(historyList.length){data=historyList.pop();move=null;save();tell('마지막 변경을 되돌렸어요.')}}
+const svg=(p,w=24)=>'<svg width="'+w+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>'
+const icons=['<path d="M2 17h20M5 21h14M6 17a6 6 0 0 1 12 0M12 3v5M9 6l3-3 3 3M3 9l2 2m14 0 2-2"/>','<circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/>','<path d="M21 15A9.5 9.5 0 0 1 9 3a9.5 9.5 0 1 0 12 12ZM18 3v6m-3-3h6"/>']
+const faces=[svg('<path opacity=".42" d="M6 12h12M12 6v12"/>',23),...['M6 13q6 9 12 0','M7 16h10','M6 18q6-8 12 0'].map(p=>svg('<path d="M6 7v2m12-2v2'+p+'"/>',32)),svg('<path d="M2 12q2 3 5 0m5 0q2 3 5 0M8 16q1.5 2 3 0M16 4h5l-5 5h5" stroke-width="1.55"/>',39)]
+function cell(k){let v=val(k);return '<button data-k="'+k+'" aria-label="'+label(k)+' '+ratings[v]+'" class="cell '+(v===4?'rest':'a'+k%3)+(move===k?' pick':'')+'" draggable="'+(v===4)+'">'+faces[v]+'</button>'}
+function view(m){month=m;render()}
+function step(n){anchor=month?new Date(anchor.getFullYear(),anchor.getMonth()+n,1):add(anchor,n*7);render()}
+function render(){
+document.querySelectorAll('.tabs button').forEach((el,i)=>el.classList.toggle('on',i===+month))
+let y=anchor.getFullYear(),m=anchor.getMonth(),start=month?new Date(y,m,1):add(anchor,-wd(anchor)),end=add(start,6),n=month?new Date(y,m+1,0).getDate():7,ds=Array.from({length:n},(_,i)=>add(start,i)),counts=[0,0,0,0,0]
+$('period').textContent=month?y+'년 '+(m+1)+'월':(start.getMonth()+1)+'월 '+start.getDate()+'일 ~ '+(end.getMonth()!==start.getMonth()?(end.getMonth()+1)+'월 ':'')+end.getDate()+'일'
+let html=month?'':'<div></div>'
+for(let i=0;i<7;i++)html+='<div class="date '+(i===6?'sun ':'')+(!month&&day(ds[i])===day(now())?'today':'')+'">'+days[i]+(month?'':' <span>'+ds[i].getDate()+'</span>')+'</div>'
+if(month){html+='<div></div>'.repeat(wd(start));for(let d of ds)html+='<div class="day"><div class="date '+(day(d)===day(now())?'today':'')+'">'+d.getDate()+'</div><div class="mini">'+[0,1,2].map(j=>cell(day(d)*3+j)).join('')+'</div></div>'}
+else names.forEach((name,j)=>{html+='<div class="label">'+svg(icons[j],22)+name+'</div>'+ds.map(d=>cell(day(d)*3+j)).join('')})
+$('grid').className='grid'+(month?' month':'');$('grid').innerHTML=html
+for(let d of ds)for(let j=0;j<3;j++)counts[val(day(d)*3+j)]++
+$('hint').innerHTML=move===null?'칸을 눌러 평가하거나 초록 칸을 끌어 옮겨요.':'<span class="notice">'+label(move)+' 휴식을 옮길 칸을 눌러요.</span> <button onclick="move=null;render()">취소</button>'
+$('summary').innerHTML='<strong>'+(month?'월간':'주간')+' 기록</strong>'+[1,2,3,4].map(i=>'<span>'+faces[i]+ratings[i]+' <b>'+counts[i]+'</b></span>').join('')+'<button class="outline" onclick="undo()" '+(historyList.length?'':'disabled')+'>↶ 되돌리기</button>'
+$('quick').textContent=val(slot(now()))===4?'지금 휴식 중':'지금 쉬기'
+}
+function modal(title,desc,buttons){
+let el=$('dlg');el.innerHTML='<div class="line"><h2>'+title+'</h2><button aria-label="닫기" class="x" onclick="dlg.close()">×</button></div><p>'+desc+'</p>'
+for(let [name,fn,cls] of buttons){let b=document.createElement('button');b.className=cls||'outline';b.innerHTML=name;b.onclick=fn;el.append(b)}
+el.showModal()
+}
+function swap(a,b,confirm=false){
+if(a===b){move=null;render();return}
+if(val(a)!==4||val(b)===4){tell('휴식이 아닌 칸을 골라 주세요.');return}
+let apply=()=>{change({[a]:0,[b]:4});anchor=new Date(date(b).getTime()-32400000);render();tell(label(b)+'에 휴식을 옮겼어요.')}
+if(confirm||val(b))modal('휴식 옮기기',label(a)+' 휴식을 '+label(b)+'으로 옮길까요? 원래 칸은 활동 시간으로 돌아가요.'+(val(b)?' 이 칸의 ‘'+ratings[val(b)]+'’ 기록은 지워져요.':''),[['옮기기',apply,'green'],['취소',()=>$('dlg').close()]])
+else apply()
+}
+function choose(k){
+if(move!==null)return swap(move,k)
+let v=val(k)
+if(v===4)return modal(label(k)+' · 휴식','휴식을 다른 날로 옮기거나 이 칸을 활동 시간으로 바꿀 수 있어요.',[['다른 칸으로 옮기기',()=>{move=k;$('dlg').close();render()},'green'],['휴식 해제',()=>change({[k]:0})]])
+let opts=[1,2,3].map(i=>[faces[i]+'　'+ratings[i]+(v===i?' ✓':''),()=>change({[k]:i}),'a'+(i-1)])
+opts.push(['미래 휴식 당겨 쓰기',()=>pull(k),'green'],['새 휴식 추가',()=>change({[k]:4})])
+if(v)opts.push(['평가 지우기',()=>change({[k]:0})])
+modal(label(k),'이 시간에는 얼마나 집중했나요?'+(v?' 휴식으로 바꾸면 기존 평가가 지워져요.':''),opts)
+}
+function pull(k){let a=k+1;while(val(a)!==4)a++;swap(a,k,true)}
+function immediate(){move=null;anchor=now();render();let k=slot(anchor);val(k)===4?choose(k):pull(k)}
+const grid=$('grid'),target=e=>e.target.closest('[data-k]')
+grid.onclick=e=>{if(target(e))choose(+target(e).dataset.k)}
+grid.ondragstart=e=>{drag=+target(e).dataset.k;e.dataTransfer.setData('text/plain',String(drag))}
+grid.ondragover=e=>{if(drag!==null)e.preventDefault()}
+grid.ondrop=e=>{e.preventDefault();if(target(e)&&drag!==null)swap(drag,+target(e).dataset.k);drag=null}
+grid.ondragend=()=>drag=null
+window.onkeydown=e=>{if(e.key==='Escape'&&move!==null){move=null;render()}}
+let last=slot(now());setInterval(()=>{if(last!==slot(now())){last=slot(now());render()}},30000)
+render()
+</script></html>
+
